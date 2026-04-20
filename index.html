@@ -1,1 +1,756 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naša svadba | Emilia & Oliver</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fbf6f3;
+      --bg-soft: #fffaf7;
+      --text: #4f433f;
+      --muted: #9c8c86;
+      --line: #e7d9d2;
+      --card: rgba(255, 255, 255, 0.78);
+      --accent: #c99097;
+      --accent-soft: #efd8dc;
+      --accent-deep: #b9747d;
+      --shadow: 0 18px 40px rgba(123, 95, 92, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(239, 216, 220, 0.55), transparent 28%),
+        radial-gradient(circle at top right, rgba(248, 233, 229, 0.65), transparent 26%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      text-align: center;
+      padding: 34px 20px 80px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .page-shell {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .floral-top-left,
+    .floral-top-right {
+      position: absolute;
+      top: -6px;
+      width: 120px;
+      height: 120px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .floral-top-left {
+      left: -10px;
+    }
+
+    .floral-top-right {
+      right: -10px;
+      transform: scaleX(-1);
+    }
+
+    .floral-top-left::before,
+    .floral-top-left::after,
+    .floral-top-right::before,
+    .floral-top-right::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e8c9ce 0%, #f2dcdf 100%);
+    }
+
+    .floral-top-left::before,
+    .floral-top-right::before {
+      width: 54px;
+      height: 54px;
+      top: 0;
+      left: 26px;
+      box-shadow:
+        28px 12px 0 0 #efd7dc,
+        -18px 22px 0 0 #f3e2e4,
+        14px 42px 0 0 #ead0d4;
+    }
+
+    .floral-top-left::after,
+    .floral-top-right::after {
+      width: 2px;
+      height: 88px;
+      top: 30px;
+      left: 18px;
+      background: #d6b3b9;
+      transform: rotate(-28deg);
+      box-shadow:
+        12px 14px 0 0 #d8babf,
+        25px 33px 0 0 #dcc1c6;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 16px 0;
+    }
+
+    .eyebrow-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-line {
+      width: 58px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 68px;
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: 1px;
+      color: #4b3d39;
+    }
+
+    .ampersand {
+      display: block;
+      font-size: 40px;
+      margin: 6px 0;
+      color: var(--accent-deep);
+    }
+
+    .date {
+      margin-top: 24px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .intro {
+      margin: 18px auto 0;
+      max-width: 520px;
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .hero-card {
+      margin: 42px auto 26px;
+      background: var(--card);
+      border: 1px solid rgba(231, 217, 210, 0.9);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-image {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #efe3dd;
+    }
+
+    .rsvp-section {
+      margin: 10px 0 34px;
+    }
+
+    .rsvp-note {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .btn-rsvp {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: linear-gradient(180deg, #fffefe 0%, #fff7f8 100%);
+      color: var(--accent-deep);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      box-shadow: 0 10px 24px rgba(201, 144, 151, 0.12);
+    }
+
+    .btn-rsvp:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(201, 144, 151, 0.18);
+      background: linear-gradient(180deg, #fff9fa 0%, #fdf0f2 100%);
+    }
+
+    .story-card {
+      margin: 0 auto 38px;
+      max-width: 670px;
+      padding: 28px 24px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(231, 217, 210, 0.85);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 500;
+      margin: 0 0 12px;
+      color: #5a4742;
+    }
+
+    .story-text {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.95;
+      color: var(--text);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.42);
+      color: var(--muted);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .button:hover,
+    .button.active {
+      color: var(--accent-deep);
+      border-color: rgba(201, 144, 151, 0.4);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 22px rgba(201, 144, 151, 0.10);
+    }
+
+    .divider {
+      width: 100%;
+      max-width: 320px;
+      height: 1px;
+      margin: 26px auto 10px;
+      background: linear-gradient(90deg, transparent 0%, var(--line) 18%, var(--line) 82%, transparent 100%);
+    }
+
+    .content {
+      display: none;
+      margin-top: 26px;
+      padding: 28px 22px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid rgba(231, 217, 210, 0.92);
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .content.active-content {
+      display: block;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 500;
+      color: #5a4742;
+    }
+
+    .section-intro {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .place-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .place-card {
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(231, 217, 210, 0.92);
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .place-type {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .place-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      line-height: 1.1;
+      color: #54423e;
+      margin-bottom: 8px;
+    }
+
+    .place-note {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #6b5a55;
+      margin-bottom: 16px;
+    }
+
+    .place-link {
+      align-self: flex-start;
+      text-decoration: none;
+      color: var(--accent-deep);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(185, 116, 125, 0.35);
+      padding-bottom: 2px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      align-items: start;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(231, 217, 210, 0.88);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .timeline-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--accent-deep);
+    }
+
+    .timeline-text {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .menu-list,
+    .info-list {
+      display: grid;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .menu-item,
+    .info-item {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(231, 217, 210, 0.88);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .dress-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(231, 217, 210, 0.88);
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+
+    .color-palette {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 10px 0 18px;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(110, 90, 85, 0.10);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.45);
+    }
+
+    .dress-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      color: #5a4742;
+      margin: 4px 0 12px;
+    }
+
+    .dress-note {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #6b5a55;
+    }
+
+    .footer-note {
+      margin-top: 34px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .place-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 54px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 24px 14px 54px;
+      }
+
+      .container {
+        padding: 16px 4px 0;
+      }
+
+      .floral-top-left,
+      .floral-top-right {
+        width: 84px;
+        height: 84px;
+        opacity: 0.42;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .ampersand {
+        font-size: 32px;
+      }
+
+      .intro,
+      .story-text,
+      .timeline-text,
+      .menu-item,
+      .info-item,
+      .dress-note {
+        font-size: 15px;
+      }
+
+      .story-card,
+      .content {
+        padding: 22px 16px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 76px 1fr;
+        gap: 12px;
+      }
+
+      .timeline-time {
+        font-size: 26px;
+      }
+
+      .place-name {
+        font-size: 24px;
+      }
+
+      .buttons {
+        gap: 10px;
+      }
+
+      .button {
+        width: calc(50% - 8px);
+        padding: 11px 10px;
+      }
+    }
+  </style>
+
+  <script>
+    function toggle(id) {
+      const sections = ["miesta", "harmonogram", "menu", "dresscode", "info"];
+      const buttons = document.querySelectorAll(".button");
+
+      sections.forEach(section => {
+        const el = document.getElementById(section);
+        if (!el) return;
+
+        if (section === id) {
+          const willOpen = !el.classList.contains("active-content");
+          el.classList.toggle("active-content", willOpen);
+        } else {
+          el.classList.remove("active-content");
+        }
+      });
+
+      buttons.forEach(button => {
+        const target = button.dataset.target;
+        const section = document.getElementById(target);
+        const isActive = section && section.classList.contains("active-content");
+        button.classList.toggle("active", isActive);
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="floral-top-left"></div>
+    <div class="floral-top-right"></div>
+
+    <div class="container">
+      <div class="eyebrow-wrap">
+        <div class="eyebrow-line"></div>
+        <div class="eyebrow">Romantic Florals</div>
+        <div class="eyebrow-line"></div>
+      </div>
+
+      <h1>
+        Emilia
+        <span class="ampersand">&</span>
+        Oliver
+      </h1>
+
+      <div class="date">12. jún 2027</div>
+
+      <p class="intro">
+        Vitajte na našej svadobnej stránke. Tešíme sa, že náš deň budete zdieľať spolu s nami.
+      </p>
+
+      <div class="hero-card">
+        <img class="hero-image" src="flowers-hero.jpg" alt="Romantická svadobná fotografia s kvetmi">
+      </div>
+
+      <div class="rsvp-section">
+        <div class="rsvp-note">Prosíme o potvrdenie vašej účasti do 15.5.2027</div>
+        <a class="btn-rsvp" href="https://example.com" target="_blank" rel="noopener noreferrer">Potvrdiť účasť</a>
+      </div>
+
+      <div class="story-card">
+        <h2 class="story-title">Náš príbeh</h2>
+        <p class="story-text">
+          Každý veľký príbeh sa začína nenápadne. Ten náš začal jedným stretnutím, pokračoval rokmi spoločných zážitkov,
+          malých radostí, veľkých plánov a lásky, ktorá si každý deň nachádzala nový dôvod rásť.
+          Budeme šťastní, ak tento výnimočný deň oslávite spolu s nami.
+        </p>
+      </div>
+
+      <div class="buttons">
+        <button class="button" data-target="miesta" onclick="toggle('miesta')">Miesta</button>
+        <button class="button" data-target="harmonogram" onclick="toggle('harmonogram')">Harmonogram</button>
+        <button class="button" data-target="menu" onclick="toggle('menu')">Menu</button>
+        <button class="button" data-target="dresscode" onclick="toggle('dresscode')">Dress code</button>
+        <button class="button" data-target="info" onclick="toggle('info')">Info</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="miesta" class="content">
+        <h2 class="section-title">Miesta</h2>
+        <p class="section-intro">
+          Všetky dôležité miesta pre náš svadobný deň nájdete prehľadne nižšie.
+        </p>
+
+        <div class="place-grid">
+          <div class="place-card">
+            <div>
+              <div class="place-type">Obrad</div>
+              <div class="place-name">Záhradný altánok Magnolia</div>
+              <div class="place-note">Romantický obrad uprostred zelene a kvetov.</div>
+            </div>
+            <a class="place-link" href="https://maps.google.com?q=Bratislava" target="_blank" rel="noopener noreferrer">Navigovať</a>
+          </div>
+
+          <div class="place-card">
+            <div>
+              <div class="place-type">Hostina</div>
+              <div class="place-name">Villa Rosé</div>
+              <div class="place-note">Večera, prípitok a celovečerná oslava s hosťami.</div>
+            </div>
+            <a class="place-link" href="https://maps.google.com?q=Bratislava" target="_blank" rel="noopener noreferrer">Navigovať</a>
+          </div>
+
+          <div class="place-card">
+            <div>
+              <div class="place-type">Ubytovanie</div>
+              <div class="place-name">Boutique Hotel Blossom</div>
+              <div class="place-note">Odporúčané ubytovanie pre svadobných hostí.</div>
+            </div>
+            <a class="place-link" href="https://maps.google.com?q=Bratislava" target="_blank" rel="noopener noreferrer">Navigovať</a>
+          </div>
+
+          <div class="place-card">
+            <div>
+              <div class="place-type">After party</div>
+              <div class="place-name">Rose Garden Lounge</div>
+              <div class="place-note">Neformálne pokračovanie oslavy pre tých, ktorí zostanú dlhšie.</div>
+            </div>
+            <a class="place-link" href="https://maps.google.com?q=Bratislava" target="_blank" rel="noopener noreferrer">Navigovať</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="harmonogram" class="content">
+        <h2 class="section-title">Harmonogram</h2>
+        <p class="section-intro">
+          Orientačný časový plán nášho svadobného dňa.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">14:00</div>
+            <div class="timeline-text">Príchod hostí a uvítanie</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">15:00</div>
+            <div class="timeline-text">Obrad</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">16:30</div>
+            <div class="timeline-text">Prípitok a spoločné fotenie</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">18:00</div>
+            <div class="timeline-text">Svadobná večera</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">20:00</div>
+            <div class="timeline-text">Prvý tanec a večerná oslava</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu" class="content">
+        <h2 class="section-title">Menu</h2>
+        <p class="section-intro">
+          Malá ochutnávka toho, čo sme pre vás pripravili.
+        </p>
+
+        <div class="menu-list">
+          <div class="menu-item">Sezónne predjedlo s jemným bylinkovým dressingom</div>
+          <div class="menu-item">Svieža krémová polievka</div>
+          <div class="menu-item">Hlavný chod podľa výberu hostí</div>
+          <div class="menu-item">Svadobná torta, dezerty a sweet bar</div>
+        </div>
+      </div>
+
+      <div id="dresscode" class="content">
+        <h2 class="section-title">Dress code</h2>
+        <p class="section-intro">
+          Budeme radi, ak sa naladíte na jemnú romantickú atmosféru nášho dňa.
+        </p>
+
+        <div class="dress-card">
+          <div class="color-palette">
+            <div class="color-dot" style="background:#f3e6e0;"></div>
+            <div class="color-dot" style="background:#e7cfd2;"></div>
+            <div class="color-dot" style="background:#d7b3ba;"></div>
+            <div class="color-dot" style="background:#c58d96;"></div>
+            <div class="color-dot" style="background:#a97d84;"></div>
+            <div class="color-dot" style="background:#d8d7c7;"></div>
+          </div>
+
+          <div class="dress-main">Romantic garden formal</div>
+          <div class="dress-note">
+            Dámy: šaty v jemných tónoch, florálne vzory alebo elegantné pastelové kúsky<br>
+            Páni: oblek v svetlých alebo neutrálnych farbách, košeľa, prípadne jemný kvetinový detail
+          </div>
+        </div>
+      </div>
+
+      <div id="info" class="content">
+        <h2 class="section-title">Dôležité informácie</h2>
+        <p class="section-intro">
+          Praktické detaily, ktoré sa môžu hosťom hodiť.
+        </p>
+
+        <div class="info-list">
+          <div class="info-item">Parkovanie bude dostupné priamo pri mieste hostiny.</div>
+          <div class="info-item">Ak máte špeciálne stravovacie požiadavky, prosíme uveďte ich vo formulári.</div>
+          <div class="info-item">Odporúčame pohodlnú obuv na presun po exteriéri.</div>
+          <div class="info-item">V prípade otázok nás môžete kedykoľvek kontaktovať.</div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        S láskou vytvorené pre svadobné portfólio · romantic florals concept
+      </div>
+    </div>
+  </div>
+</body>
+</html>
